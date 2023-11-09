@@ -55,7 +55,6 @@
 
 **GET TOKENS**
 ###### Get Token operation is to be called to get the users’ list of token details. 
-
 **DELETE TOKENS**
 ###### This operation can be called to delete the card token details
 
