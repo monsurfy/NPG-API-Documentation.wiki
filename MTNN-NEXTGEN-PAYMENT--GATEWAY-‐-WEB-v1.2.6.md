@@ -41,9 +41,29 @@
 **DYNAMIC SETTLEMENT**
 ###### Dynamic is the settlement type where the account numbers, the bank code and amount is sent with the payment request. The summation of the settlement amount for this must be equal to the payable amount, which is the amount minus the merchant service charge. Note that the accounts much be preset on the portal before sending them. If you choose the Split settlement, you are to enter split for the Settlement Type and the appropriate settlement code preset on the portal. If you chose dynamic, you are to enter Dynamic as the value for the settlement type and the account list which each comprises of the bank code, account number and amount. Note: For dynamic, summation of the settlement amounts must be equal to payableAmount 
 ###### (settlementAmount)
-#########  where 
-#########  SettlementAmout = Amount - (Charge + Vat).
-#########  Charge = charge% * Amt
-#########  Vat = Vat% * Charge
+###### Where 
+###### SettlementAmout = Amount - (Charge + Vat).
+###### Charge = charge% * Amt
+###### Vat = Vat% * Charge
 ###### If you want to go with the default, you either ignore the settlement object or just pass “Default” into the settlement type.
 
+**TRANSACTION QUERY**
+###### This operation can be called to get transaction details of transactions of not more than 3 months
+
+**CALL BACK**
+###### This operation is to be created by the merchant to receive real time payment notification; we expect to get Http response 200 upon posting the notification. MTNN NextGen Payment Gateway will repush the notification 6 times within an hour until http response 200 is received. 
+
+**GET TOKENS**
+###### Get Token operation is to be called to get the users’ list of token details. 
+
+**DELETE TOKENS**
+###### This operation can be called to delete the card token details
+
+**REFUND**
+###### This operation allows a merchant to make a refund on an already successful transaction within the stipulated time. The Mtn payment gateway supports full and partial refund.
+
+**PAYMENT LINK**
+###### This operation allows you to create a payment link which enables a customer to make use of the link generated to make payment. It is expected that some details about the subject in which the payment link is created are provided, just as it on the merchant portal, the other payment link management remains on the portal.
+
+**GET CHARGE**
+###### This operation helps to get charge and VAT for a specified amount for a merchant.
