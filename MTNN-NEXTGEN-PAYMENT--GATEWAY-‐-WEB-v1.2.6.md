@@ -29,4 +29,21 @@
 **AUTHENTICATION**
 ######  Merchants are required to call this Authentication operation using the credentials provided by MTNN during registration. The Response from this operation includes the Token for bearer token authentication for all other operations and a Key to calculate the signature to maintain the data integrity. Note that the Key changes every time this operation is called, so we advise this operation to be called once a day. 
 
+**INVOKE PAYMENT**
+######  This operation enables a merchant to initiate a payment on the MTNN Nextgen payment gateway
+
+**SETTLEMENT**
+######  The Settlement Object helps determine how the payment is going to be settled to merchants or sub merchants in a different way from the default or traditional way. There are 3 types of settlement; the Default, the Dynamic, and Split. The default settlement is the traditional settlement where the amount collected is settled into the account that was preset for the terminal used for the transaction.
+
+**SPLIT SETTLEMENT**
+###### Split is the Settlement type where some set of accounts would have been preset with the percentage of the payable amount to be settled into each account, all summing to 100%. The split settlement must be tagged with a settlement splitCode which is to be passed with the request if the settlement type is “Split”. Note that the accounts and the split percentages should be set on the merchant portal.
+
+**DYNAMIC SETTLEMENT**
+###### Dynamic is the settlement type where the account numbers, the bank code and amount is sent with the payment request. The summation of the settlement amount for this must be equal to the payable amount, which is the amount minus the merchant service charge. Note that the accounts much be preset on the portal before sending them. If you choose the Split settlement, you are to enter split for the Settlement Type and the appropriate settlement code preset on the portal. If you chose dynamic, you are to enter Dynamic as the value for the settlement type and the account list which each comprises of the bank code, account number and amount. Note: For dynamic, summation of the settlement amounts must be equal to payableAmount 
+###### (settlementAmount)
+_###### where _
+_###### SettlementAmout = Amount - (Charge + Vat)._
+_###### Charge = charge% * Amt_
+_###### Vat = Vat% * Charge_
+###### If you want to go with the default, you either ignore the settlement object or just pass “Default” into the settlement type.
 
