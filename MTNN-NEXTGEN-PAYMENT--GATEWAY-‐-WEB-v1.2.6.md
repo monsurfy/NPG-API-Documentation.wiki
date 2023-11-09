@@ -41,9 +41,9 @@
 **DYNAMIC SETTLEMENT**
 ###### Dynamic is the settlement type where the account numbers, the bank code and amount is sent with the payment request. The summation of the settlement amount for this must be equal to the payable amount, which is the amount minus the merchant service charge. Note that the accounts much be preset on the portal before sending them. If you choose the Split settlement, you are to enter split for the Settlement Type and the appropriate settlement code preset on the portal. If you chose dynamic, you are to enter Dynamic as the value for the settlement type and the account list which each comprises of the bank code, account number and amount. Note: For dynamic, summation of the settlement amounts must be equal to payableAmount 
 ###### (settlementAmount)
-_###### where _
-_###### SettlementAmout = Amount - (Charge + Vat)._
-_###### Charge = charge% * Amt_
-_###### Vat = Vat% * Charge_
+#########  where 
+#########  SettlementAmout = Amount - (Charge + Vat).
+#########  Charge = charge% * Amt
+#########  Vat = Vat% * Charge
 ###### If you want to go with the default, you either ignore the settlement object or just pass “Default” into the settlement type.
 
